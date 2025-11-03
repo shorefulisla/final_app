@@ -61,7 +61,7 @@ export default function WalletScreen() {
   };
 
   const goToHome = () => {
-    router.push('/Home');
+    router.push('/Home/(tabs)');
   };
 
   if (loading) {

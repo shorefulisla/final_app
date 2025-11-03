@@ -52,7 +52,7 @@ The admin login system allows authorized administrators to access the admin dash
 ```json
 {
   "uid": "abc123xyz789",
-  "email": "admin@loklagbe.com",
+  "email": "admin@quickfix.com",
   "fullName": "System Administrator",
   "role": "super-admin",
   "createdAt": "2025-10-31T12:00:00Z",
@@ -160,7 +160,7 @@ async function createAdmin(email, password, fullName) {
 }
 
 // Usage
-const adminEmail = 'admin@loklagbe.com';
+const adminEmail = 'admin@quickfix.com';
 const adminPassword = 'Admin@123456';
 const adminName = 'System Administrator';
 
@@ -221,7 +221,7 @@ service cloud.firestore {
 
 ### For Admins
 
-1. Open the Lok Lagbe app
+1. Open the QuickFix app
 2. On the login screen, tap "Admin? Login here"
 3. Enter your admin credentials
 4. Tap "Sign In as Admin"
@@ -325,7 +325,7 @@ For testing purposes, you can create:
 
 ```javascript
 {
-  email: "admin@loklagbe.com",
+  email: "admin@quickfix.com",
   password: "Admin@123456",
   fullName: "System Admin",
   role: "super-admin"

@@ -3,6 +3,7 @@ import { Text, View, Image, StyleSheet, TouchableOpacity, StatusBar, ActivityInd
 import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { onAuthStateChanged } from "firebase/auth";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { auth } from "@/firebaseConfig";
 
 export default function Index() {
@@ -10,57 +11,45 @@ export default function Index() {
   const [checkingAuth, setCheckingAuth] = useState(true); // Loading state
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user && user.emailVerified) {
-        router.replace("/Home"); // Auto redirect to Home if user already logged in
-      } else {
-        setCheckingAuth(false); // Stop checking and show welcome screen
-      }
-    });
+    // Check authentication and registration status on app start
+    const checkAuthStatus = async () => {
+      try {
+        // First, check if user is already logged in with Firebase
+        const unsubscribe = onAuthStateChanged(auth, async (user) => {
+          if (user) {
+            // User is logged in, navigate to home
+            router.replace("/Home/(tabs)");
+          } else {
+            // User is not logged in, show login screen
+            router.replace("/auth/login");
+          }
+          setCheckingAuth(false);
+        });
 
-    return () => unsubscribe();
+        return () => unsubscribe();
+      } catch (error) {
+        // On error, default to login screen
+        router.replace("/auth/login");
+        setCheckingAuth(false);
+      }
+    };
+
+    checkAuthStatus();
   }, []);
 
-  const handleStart = () => {
-    router.replace("/auth/login");
-  };
+  // Removed handleStart function - no longer needed as we navigate automatically
 
-  if (checkingAuth) {
-    // Show loading while checking authentication state
-    return (
-      <View style={[styles.container, { justifyContent: "center", alignItems: "center" }]}>
-        <ActivityIndicator size="large" color="#3B7CF5" />
-        <Text style={{ marginTop: 10, color: "#3B7CF5", fontSize: 16 }}>Checking authentication...</Text>
-      </View>
-    );
-  }
-
+  // Always show loading while checking authentication and determining which screen to show
+  // This prevents flickering and ensures smooth navigation
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#4A8FF0" />
-
-      {/* Logo/Icon */}
       <Image
-        source={require("../assets/images/icon.png")}
-        style={styles.icon}
+        source={require("../assets/images/loading-logo.jpg")}
+        style={styles.loadingImage}
         resizeMode="contain"
       />
-
-      {/* Welcome Text */}
-      <Text style={styles.title}>Welcome to LokLagbe</Text>
-      <Text style={styles.subtitle}>Get your tasks done quickly and safely</Text>
-
-      {/* Gradient Button */}
-      <LinearGradient
-        colors={['#3B7CF5', '#5AD9D5']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.buttonGradient}
-      >
-        <TouchableOpacity style={styles.button} onPress={handleStart}>
-          <Text style={styles.buttonText}>Let&apos;s Start</Text>
-        </TouchableOpacity>
-      </LinearGradient>
+      <ActivityIndicator size="large" color="#4A90E2" style={styles.spinner} />
+      <Text style={styles.loadingText}>Loading...</Text>
     </View>
   );
 }
@@ -68,10 +57,25 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: '#E8F1FD',
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
+  },
+  loadingImage: {
+    width: 200,
+    height: 200,
+    marginBottom: 30,
+    borderRadius: 20,
+  },
+  spinner: {
+    marginTop: 20,
+  },
+  loadingText: {
+    marginTop: 15,
+    color: '#4A90E2',
+    fontSize: 18,
+    fontWeight: '600',
   },
   icon: {
     width: 250,

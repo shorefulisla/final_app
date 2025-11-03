@@ -112,7 +112,7 @@ export default function HomeScreen() {
 
         <View style={styles.headingRow}>
           <View style={styles.headingWrap}>
-            <Text style={styles.heading}>Lok Lagbe?</Text>
+            <Text style={styles.heading}> QuickFix ?</Text>
             <Text style={styles.tagline}>
               Find trusted professionals for any service
             </Text>

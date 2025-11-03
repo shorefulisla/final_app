@@ -145,7 +145,7 @@ export default function AcceptNotification() {
       });
 
       Alert.alert('User rejected and notified.');
-      router.push('/Home');
+      router.push('/Home/(tabs)');
     } catch (err: any) {
       Alert.alert('Error', err.message);
     } finally {

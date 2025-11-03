@@ -123,7 +123,7 @@ export default function AcceptedWorksScreen() {
         prev.map((w) => (w.id === work.id ? { ...w, status: 'completed_sent' } : w))
       );
 
-      router.replace('/Home');
+      router.replace('/Home/(tabs)');
     } catch (error) {
       console.error(error);
       Alert.alert('Error', 'Failed to mark as completed');

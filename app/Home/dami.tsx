@@ -102,7 +102,7 @@ export default function RatingScreen() {
       Alert.alert('Success', 'Rating submitted successfully!', [
         {
           text: 'OK',
-          onPress: () => router.push('/Home'),
+          onPress: () => router.push('/Home/(tabs)'),
         },
       ]);
     } catch (error) {

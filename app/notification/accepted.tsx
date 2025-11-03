@@ -98,7 +98,7 @@ export default function AcceptedNotification() {
         });
       }
 
-      router.push('/Home');
+      router.push('/Home/(tabs)');
     } catch (err: any) {
       console.error(err);
     } finally {

@@ -131,7 +131,7 @@ async function createAdmin(email, password, fullName, role = 'admin') {
 // ========================================
 
 const ADMIN_CONFIG = {
-  email: 'admin@loklagbe.com',        // Change this
+  email: 'admin@quickfix.com',        // Change this
   password: 'Admin@123456',            // Change this (min 6 chars)
   fullName: 'System Administrator',    // Change this
   role: 'super-admin'                  // Options: 'admin', 'super-admin', 'moderator'
@@ -142,7 +142,7 @@ const ADMIN_CONFIG = {
 // ========================================
 
 console.log('\n╔═══════════════════════════════════════════╗');
-console.log('║     LOK LAGBE - ADMIN ACCOUNT CREATOR     ║');
+console.log('║      QUICKFIX - ADMIN ACCOUNT CREATOR     ║');
 console.log('╚═══════════════════════════════════════════╝\n');
 
 createAdmin(

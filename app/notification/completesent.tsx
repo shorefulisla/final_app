@@ -134,7 +134,7 @@ export default function AcceptedSentNotification() {
       }
 
       Alert.alert('Work rejected and user notified');
-      router.push('/Home');
+      router.push('/Home/(tabs)');
     } catch (err: any) {
       console.error(err);
       Alert.alert('Error', err.message);

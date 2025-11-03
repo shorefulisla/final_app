@@ -1,7 +1,7 @@
 
 1. App Name and Platform
 
-App Name : Lok Lagbe
+App Name : QuickFix
 Platforms: Android (Expo / React Native), potentially iOS in the future
 Framework: React Native with Expo Router and firebase for database
 

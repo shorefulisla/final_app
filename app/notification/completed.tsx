@@ -171,7 +171,7 @@ export default function CompletedWork() {
         {/* Bottom Buttons */}
         <View style={styles.btnRow}>
           <LinearGradient colors={['#3B7CF5', '#5AD9D5']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.btn}>
-            <TouchableOpacity style={{ flex: 1 }} onPress={() => router.push('/Home')}>
+            <TouchableOpacity style={{ flex: 1 }} onPress={() => router.push('/Home/(tabs)')}>
               <Text style={styles.btnText}>Home</Text>
             </TouchableOpacity>
           </LinearGradient>
